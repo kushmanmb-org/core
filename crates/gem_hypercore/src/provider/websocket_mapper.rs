@@ -102,6 +102,7 @@ mod tests {
             panic!("expected Candle");
         };
 
+        assert_eq!(candle.coin, "ETH");
         assert_eq!(candle.interval, "1h");
         assert_eq!(candle.open, 3300.5);
         assert_eq!(candle.close, 3321.1);

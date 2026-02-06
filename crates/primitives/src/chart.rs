@@ -6,6 +6,7 @@ use typeshare::typeshare;
 #[typeshare(swift = "Equatable, Sendable")]
 #[serde(rename_all = "camelCase")]
 pub struct ChartCandleStick {
+    pub coin: String,
     pub date: DateTime<Utc>,
     pub interval: String,
     pub open: f64,

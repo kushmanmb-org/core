@@ -104,6 +104,7 @@ pub struct GemPerpetualMetadata {
 
 #[uniffi::remote(Record)]
 pub struct GemChartCandleStick {
+    pub coin: String,
     pub date: DateTime<Utc>,
     pub interval: String,
     pub open: f64,

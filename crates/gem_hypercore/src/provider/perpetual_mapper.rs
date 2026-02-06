@@ -334,6 +334,7 @@ mod tests {
         let candlesticks = vec![
             Candlestick {
                 t: 1640995200000u64, // 2022-01-01 00:00:00 UTC
+                s: "BTC".to_string(),
                 i: "1h".to_string(),
                 o: "50000.0".to_string(),
                 h: "51000.0".to_string(),
@@ -343,6 +344,7 @@ mod tests {
             },
             Candlestick {
                 t: 1640998800000u64, // 2022-01-01 01:00:00 UTC
+                s: "BTC".to_string(),
                 i: "1h".to_string(),
                 o: "50500.0".to_string(),
                 h: "52000.0".to_string(),
@@ -357,6 +359,7 @@ mod tests {
         assert_eq!(result.len(), 2);
 
         let first_candle = &result[0];
+        assert_eq!(first_candle.coin, "BTC");
         assert_eq!(first_candle.open, 50000.0);
         assert_eq!(first_candle.high, 51000.0);
         assert_eq!(first_candle.low, 49000.0);
@@ -364,6 +367,7 @@ mod tests {
         assert_eq!(first_candle.volume, 100.5);
 
         let second_candle = &result[1];
+        assert_eq!(second_candle.coin, "BTC");
         assert_eq!(second_candle.open, 50500.0);
         assert_eq!(second_candle.high, 52000.0);
         assert_eq!(second_candle.low, 50000.0);

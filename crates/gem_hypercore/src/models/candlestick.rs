@@ -7,6 +7,7 @@ use crate::models::UInt64;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Candlestick {
     pub t: UInt64, // Open time (timestamp in milliseconds)
+    pub s: String, // Symbol (coin)
     pub i: String, // Interval
     pub o: String, // Open price
     pub h: String, // High price
@@ -18,6 +19,7 @@ pub struct Candlestick {
 impl From<Candlestick> for ChartCandleStick {
     fn from(candlestick: Candlestick) -> Self {
         ChartCandleStick {
+            coin: candlestick.s,
             date: DateTime::from_timestamp(candlestick.t as i64 / 1000, 0).unwrap_or(Utc::now()),
             interval: candlestick.i,
             open: candlestick.o.parse().unwrap_or(0.0),
